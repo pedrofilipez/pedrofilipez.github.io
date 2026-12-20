@@ -631,6 +631,121 @@
       font-size: 0.98rem;
     }
 
+    /* Case 01 — documentario: sala de cinema discreta, sem texto sobre o video */
+    .case-block--doc {
+      background: linear-gradient(150deg, rgba(40, 35, 50, 0.72), rgba(24, 30, 48, 0.62) 52%, rgba(17, 23, 39, 0.74));
+      border-color: rgba(216, 183, 120, 0.22);
+      box-shadow: inset 0 1px 0 rgba(216, 183, 120, 0.08), 0 24px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .case-block--doc .case-header h3 {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      letter-spacing: -0.01em;
+    }
+
+    .case-tag--doc {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(216, 183, 120, 0.10);
+      color: #D8B778;
+      border-color: rgba(216, 183, 120, 0.30);
+    }
+
+    .case-tag--doc svg {
+      flex: none;
+    }
+
+    .doc-credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .doc-credits span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #D7DEEB;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .doc-credits .doc-solo {
+      color: #E7CF9D;
+      background: rgba(216, 183, 120, 0.10);
+      border-color: rgba(216, 183, 120, 0.28);
+    }
+
+    .video-card--doc {
+      background: #05070D;
+      border-color: rgba(216, 183, 120, 0.30);
+    }
+
+    .video-card--doc:hover {
+      border-color: rgba(216, 183, 120, 0.55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 26px rgba(216, 183, 120, 0.14);
+    }
+
+    /* Perfuracao de pelicula, discreta, acima e abaixo da tela */
+    .doc-filmstrip {
+      height: 16px;
+      background-color: #05070D;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.20) 2.4px, transparent 3px);
+      background-size: 24px 16px;
+      background-position: center;
+      background-repeat: repeat-x;
+    }
+
+    .video-card--doc .play-btn {
+      width: 52px;
+      height: 52px;
+      opacity: 0.94;
+      transform: translate(-50%, -50%) scale(1);
+      background: rgba(5, 7, 13, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-card--doc:hover .play-btn,
+    .video-card--doc:focus-visible .play-btn {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.07);
+      background: rgba(5, 7, 13, 0.78);
+      border-color: rgba(216, 183, 120, 0.65);
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, #0B0F1A, #080B13);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .doc-meta strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .doc-watch {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #D8B778;
+      white-space: nowrap;
+    }
+
     .case-links-row {
       display: flex;
       flex-wrap: wrap;
@@ -1616,32 +1731,43 @@
         </div>
 
         <!-- Case 1: Documentário "O Tatame e a Vida" -->
-        <article class="case-block reveal">
+        <article class="case-block case-block--doc reveal">
           <div class="case-header">
-            <span class="case-tag">Case 01 • Documentário (21 min)</span>
+            <span class="case-tag case-tag--doc">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5h18V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5Z"/><path d="m3.6 5.2 16.9-2.4a1 1 0 0 1 1.1.8l.4 3.1L4.5 9.1l-.7-2.8a1 1 0 0 1 .8-1.1Z"/><path d="m8 4.2 2.2 4.4M13 3.5l2.2 4.4M18 2.8l2 4.1"/></svg>
+              Case 01 • Documentário autoral
+            </span>
             <h3>O Tatame e a Vida</h3>
-            <p>Papel: Diretor e Editor. Roteirização, captação de imagem e áudio, direção de personagens reais e edição com foco em ritmo e narrativa humanizada.</p>
+            <p>Um documentário de 21 minutos feito sozinho, do roteiro à edição: direção de personagens reais, captação de imagem e áudio e uma narrativa construída no ritmo da vida dentro e fora do tatame.</p>
+            <div class="doc-credits" aria-label="Funções exercidas no documentário">
+              <span class="doc-solo">Produção solo</span>
+              <span>Roteiro</span>
+              <span>Direção</span>
+              <span>Captação</span>
+              <span>Áudio</span>
+              <span>Edição</span>
+            </div>
           </div>
 
           <div class="video-grid">
-            <div class="video-card" tabindex="0" role="button"
+            <div class="video-card video-card--doc" tabindex="0" role="button"
+                 aria-label="Assistir ao documentário O Tatame e a Vida, 21 minutos"
                  data-title="O Tatame e a Vida — Documentário Completo"
                  data-youtube="9oUNZz3zQoc"
                  data-url="https://youtu.be/9oUNZz3zQoc"
                  data-desc="Documentário completo acompanhando bastidores, personagens reais, disciplina e superação no tatame.">
+              <div class="doc-filmstrip" aria-hidden="true"></div>
               <div class="thumb-wrapper">
-                <span class="thumb-badge">Documentário Completo</span>
-                <img class="thumb-img" src="https://img.youtube.com/vi/9oUNZz3zQoc/maxresdefault.jpg" alt="O Tatame e a Vida — Documentário completo" loading="lazy" />
+                <img class="thumb-img" src="https://img.youtube.com/vi/9oUNZz3zQoc/maxresdefault.jpg" alt="Cena do documentário O Tatame e a Vida" loading="lazy" />
                 <div class="yt-preview-layer" aria-hidden="true"></div>
-                <div class="thumb-overlay"></div>
                 <div class="play-btn" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4.5 19.5 12 7 19.5 7 4.5"></polygon></svg>
                 </div>
-                <div class="video-info">
-                  <span class="video-tag">Documentário • 21 min</span>
-                  <h4>O Tatame e a Vida — Documentário Completo</h4>
-                  <span class="video-cta-line">Disciplina, bastidores e superação →</span>
-                </div>
+              </div>
+              <div class="doc-filmstrip" aria-hidden="true"></div>
+              <div class="doc-meta">
+                <span><strong>Documentário completo</strong> • 21 min</span>
+                <span class="doc-watch">Assistir →</span>
               </div>
             </div>
           </div>
@@ -1942,10 +2068,12 @@
             <div class="skill-tags">
               <span class="skill-tag">Roteiro &amp; Direção</span>
               <span class="skill-tag">Adobe Premiere Pro (principal)</span>
+              <span class="skill-tag">Adobe After Effects (motion)</span>
+              <span class="skill-tag">Adobe Photoshop</span>
+              <span class="skill-tag">Adobe Illustrator</span>
               <span class="skill-tag">CapCut (social ágil)</span>
               <span class="skill-tag">OBS Studio (Live)</span>
               <span class="skill-tag">Produção Mobile</span>
-              <span class="skill-tag">Pós-produção</span>
             </div>
           </div>
 
@@ -1989,6 +2117,9 @@
         <div class="marquee-track">
           <span class="marquee-item">Roteiro &amp; Direção</span>
           <span class="marquee-item">Adobe Premiere Pro</span>
+          <span class="marquee-item">Adobe After Effects</span>
+          <span class="marquee-item">Adobe Photoshop</span>
+          <span class="marquee-item">Adobe Illustrator</span>
           <span class="marquee-item">CapCut</span>
           <span class="marquee-item">OBS Studio</span>
           <span class="marquee-item">Google Analytics</span>
@@ -1998,6 +2129,9 @@
           <span class="marquee-item">Vendas Consultivas</span>
           <span class="marquee-item">Roteiro &amp; Direção</span>
           <span class="marquee-item">Adobe Premiere Pro</span>
+          <span class="marquee-item">Adobe After Effects</span>
+          <span class="marquee-item">Adobe Photoshop</span>
+          <span class="marquee-item">Adobe Illustrator</span>
           <span class="marquee-item">CapCut</span>
           <span class="marquee-item">OBS Studio</span>
           <span class="marquee-item">Google Analytics</span>
